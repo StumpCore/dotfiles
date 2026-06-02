@@ -1,7 +1,8 @@
 return {
-	"LuxVim/nvim-luxmotion",
+	"josstei/whisk.nvim",
+	event = "VeryLazy",
 	config = function()
-		require("luxmotion").setup({
+		require("whisk").setup({
 			cursor = {
 				duration = 250,
 				easing = "ease-out",

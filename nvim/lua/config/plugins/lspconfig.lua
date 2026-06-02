@@ -38,23 +38,6 @@ return {
 				end,
 			})
 
-			-- LSP Config for Lua
-			-- local capabilities = require("blink.cmp").get_lsp_capabilities()
-			-- vim.lsp.config["lua_ls"] = {
-			-- 	cmd = { "lua-language-server" },
-			-- 	filetypes = { "lua" },
-			-- 	root_markers = { { ".luarc.json", ".luarc.jsonc" }, ".git" },
-			-- 	capabilities = capabilities,
-			-- 	settings = {
-			-- 		Lua = {
-			-- 			runtime = {
-			-- 				version = "LuaJIT",
-			-- 			},
-			-- 		},
-			-- 	},
-			-- }
-			--
-			-- vim.lsp.enable("lua_ls")
 		end,
 	},
 }
