@@ -1,20 +1,25 @@
 return {
 	{
-		'stevearc/conform.nvim',
+		"stevearc/conform.nvim",
+		event = { "BufReadPre", "BufNewFile" },
 		opts = {},
 		config = function()
 			require("conform").setup({
 				formatters_by_ft = {
-					lua = { "stylua" , "lua_ls"},
+					lua = { "stylua" },
 					-- Conform will run multiple formatters sequentially
-					python = { "isort", "black" },
+					python = {  "ruff_format", "ruff_organize_imports" },
 					-- You can customize some of the format options for the filetype (:help conform.format)
 					rust = { "rustfmt", lsp_format = "fallback" },
-					-- Conform will run the first available formatter
-					javascript = { "prettierd", "prettier", stop_after_first = true },
+        ["_"] = { "trim_whitespace" },
+				},
+				format_after_save = {
+          lsp_format="lsp_fallback",
+          async=true,
+          lsp_fallback=true,
+					timeout_ms = 3000,
 				},
 			})
-		end
-	}
-
+		end,
+	},
 }

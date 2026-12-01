@@ -1,4 +1,3 @@
-
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
@@ -15,64 +14,34 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 
 vim.opt.rtp:prepend(lazypath)
-vim.api.nvim_set_hl(0,"OilDarkBackground", { bg = "#161714" })
+vim.api.nvim_set_hl(0, "OilDarkBackground", { bg = "#161714" })
 
 --- Themes
 require("lazy").setup({
 	spec = {
-		-- {
-		-- 	"bluz71/vim-moonfly-colors",
-		-- 	name = "moonfly",
-		-- 	lazy = false,
-		-- 	priority = 1000,
-		-- 	config = function()
-		-- 		vim.cmd.colorscheme("moonfly")
-		-- 	end,
-		-- },
-		-- {
-		-- 	"folke/tokyonight.nvim",
-		-- 	config = function()
-		-- 		vim.cmd.colorscheme("tokyonight")
-		-- 	end,
-		-- },
-		-- {
-		-- 	"zootedb0t/citruszest.nvim",
-		-- 	lazy = false,
-		-- 	priority = 1000,
-		-- 	config = function()
-		-- 		vim.cmd.colorscheme("citruszest")
-		-- 	end,
-		-- },
-		-- {
-		-- 	"xero/miasma.nvim",
-		-- 	lazy = false,
-		-- 	priority = 1000,
-		-- 	config = function()
-		-- 		vim.cmd("colorscheme miasma")
-		-- 	end,
-		-- },
-		-- {
-		-- 	"savq/melange-nvim",
-		-- 	config = function()
-		-- 		vim.cmd.colorscheme("melange")
-		-- end,
-		-- },
-    -- Using lazy.nvim
-  {
-    'ribru17/bamboo.nvim',
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require('bamboo').setup {
-				-- Specify setup
-      }
-      require('bamboo').load()
-    end,
-  },
+		{
+			"ribru17/bamboo.nvim",
+			lazy = false,
+			priority = 1000,
+			config = function()
+				require("bamboo").setup({})
+				require("bamboo").load()
+			end,
+		},
 		{ import = "config.plugins" },
 	},
-})
-
-require("lazydev").setup({
-	library = { "nvim-dap-ui" },
+	performance = {
+		rtp = {
+			disabled_plugins = {
+				"gzip",
+				"matchit",
+				"matchparen",
+				"netrwPlugin",
+				"tarPlugin",
+				"tohtml",
+				"tutor",
+				"zipPlugin",
+			},
+		},
+	},
 })

@@ -1,18 +1,15 @@
 return {
 	{
 		"saghen/blink.cmp",
-		dependencies = { "rafamadriz/friendly-snippets" },
-		version = "1.*",
+		dependencies = {
+			"rafamadriz/friendly-snippets",
+			"saghen/blink.lib",
+		},
+    version = '1.*',
+    build = 'cargo build --release',
 		---@module 'blink.cmp'
 		---@type blink.cmp.Config
 		opts = {
-			-- All presets have the following mappings:
-			-- C-space: Open menu or open docs if already open
-			-- C-n/C-p or Up/Down: Select next/previous item
-			-- C-e: Hide menu
-			-- C-k: Toggle signature help (if signature.enabled = true)
-			--
-			-- See :h blink-cmp-config-keymap for defining your own keymap
 			keymap = {
 				preset = "enter",
 				["<S-Tab>"] = { "select_prev", "fallback" },
@@ -29,13 +26,11 @@ return {
 			},
 
 			appearance = {
-				nerd_font_variant = "Nerd Font Mono",
+				nerd_font_variant = "mono",
 			},
 
 			completion = {
-				keyword = { range = "full" },
-				documentation = { auto_show = true, auto_show_delay_ms = 500 },
-				signature = { enabled = true },
+				documentation = { auto_show = true, auto_show_delay_ms = 300 },
 				ghost_text = { enabled = true },
 				trigger = { show_on_keyword = true },
 				list = { selection = {
@@ -52,5 +47,8 @@ return {
 			snippets = { preset = "default" },
 		},
 		opts_extend = { "sources.default" },
+  build = function()
+		require("blink.cmp").build():pwait()
+	end,
 	},
 }

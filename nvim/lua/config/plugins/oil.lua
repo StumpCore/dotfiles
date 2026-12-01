@@ -1,5 +1,4 @@
-
-vim.api.nvim_set_hl(0,"OilDarkBackground", { bg = "#161714" })
+vim.api.nvim_set_hl(0, "OilDarkBackground", { bg = "#161714" })
 return {
 	{
 		"stevearc/oil.nvim",
@@ -24,7 +23,7 @@ return {
 					max_height = 0.6,
 					win_options = {
 						winblend = 0,
-            winhighlight="Normal:OilDarkBackground",
+						winhighlight = "Normal:OilDarkBackground",
 					},
 					border = 1,
 					get_win_title = nil,
